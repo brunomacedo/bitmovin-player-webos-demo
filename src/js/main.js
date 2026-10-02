@@ -1,4 +1,3 @@
-/* eslint-env browser */
 var APP_ID = 'com.bitmovin.demo.webapp';
 var PLAYER_KEY = '<YOUR_PLAYER_KEY>';
 var ANALYTICS_KEY = '<YOUR_ANALYTICS_KEY>';
@@ -9,12 +8,13 @@ var source = {
   // dash: 'https://cdn.bitmovin.com/content/assets/art-of-motion-dash-hls-progressive/mpds/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.mpd',
 
   // Widevine Stream
-  dash: 'https://cdn.bitmovin.com/content/assets/art-of-motion_drm/mpds/11331.mpd',
+  /* dash: 'https://cdn.bitmovin.com/content/assets/art-of-motion_drm/mpds/11331.mpd',
   drm: {
     widevine: {
       LA_URL: 'https://widevine-proxy.appspot.com/proxy',
     },
-  },
+  }, */
+  hls: 'http://localhost:8899/live/6146.m3u8',
   title: 'Art of Motion',
   analytics: {
     videoId: "AOM",
@@ -28,11 +28,12 @@ window.onload = function () {
 
   var keySystem = webOSDev && webOSDev.DRM.Type.WIDEVINE;
   var webosDrmAgent = getDrmAgent(keySystem);
+  var isRealWebOS = typeof PalmServiceBridge !== 'undefined';
 
   // In the app is started shortly after webOS is rebooted the DRM system and CMD
   // might not be fully ready to use for DRM playback. Therefore we should await
   // drmAgents onsuccess callback before we try to load DRM source.
-  if (webosDrmAgent) {
+  if (isRealWebOS && webosDrmAgent) {
     isDrmLoaded(webosDrmAgent)
       .then(function () {
         return loadSource(source);
@@ -51,6 +52,7 @@ function setupPlayer() {
   // add all necessary (and loaded) modules to the player core
   bitmovin.player.core.Player.addModule(window.bitmovin.player.polyfill.default);
   bitmovin.player.core.Player.addModule(window.bitmovin.player['engine-bitmovin'].default);
+  bitmovin.player.core.Player.addModule(window.bitmovin.player['engine-native'].default);
   bitmovin.player.core.Player.addModule(window.bitmovin.player['container-mp4'].default);
   bitmovin.player.core.Player.addModule(window.bitmovin.player['container-ts'].default);
   bitmovin.player.core.Player.addModule(window.bitmovin.player.mserenderer.default);
@@ -60,6 +62,7 @@ function setupPlayer() {
   bitmovin.player.core.Player.addModule(window.bitmovin.player.dash.default);
   bitmovin.player.core.Player.addModule(window.bitmovin.player.hls.default);
   bitmovin.player.core.Player.addModule(window.bitmovin.player.style.default);
+  bitmovin.player.core.Player.addModule(window.bitmovin.player.smooth.default);
   bitmovin.player.core.Player.addModule(window.bitmovin.player.webos.default);
   // Analytics
   bitmovin.player.core.Player.addModule(window.bitmovin.analytics.PlayerModule);
@@ -72,11 +75,14 @@ function setupPlayer() {
   conf.ui = false;
 
   // analytics defaults get applied by the config builder on TV models
+  if (!conf.analytics) {
+    conf.analytics = {};
+  }
   conf.analytics.customUserId = 'my-custom-user-id';
 
   var container = document.getElementById('player');
   player = new bitmovin.player.core.Player(container, conf);
-  new bitmovin.playerui.UIFactory.buildDefaultTvUI(player);
+  bitmovin.playerui.UIFactory.buildTvUI(player);
 }
 
 function loadSource(source) {
