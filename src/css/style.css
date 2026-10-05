@@ -1,78 +1,304 @@
-* {
-  margin: 0;
-  padding: 0;
+/*
+ * Skin TV para o player Bitmovin
+ * Nota: classes passadas via `cssClasses` são prefixadas automaticamente
+ * pelo framework com o `cssPrefix` configurado (padrão `bmpui-`), por isso
+ * `ftscp-tv-ui` vira `bmpui-ftscp-tv-ui` no DOM.
+ */
+
+body {
+  background: #0b0b0d;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  font-family: 'Open Sans', sans-serif;
-  font-weight: 300;
+#player {
+  width: 100vw;
+  height: 100vh;
+}
+
+.bmpui-ftscp-tv-ui {
+  font-family: Arial, Helvetica, sans-serif;
+  --ftscp-focus-color: #f7a11d;
+  --ftscp-space-xs: 1vh;
+  --ftscp-space-sm: 1.6vh;
+  --ftscp-space-md: 2.4vh;
+  --ftscp-space-lg: 4vh;
+  --ftscp-radius: 0.8vh;
+  font-size: 2vh;
+
+  /* Ícones copiados de packages/player-ui/svg/files (mesmo traço usado no
+     smarttv-player), com fill branco embutido para uso como background-image
+     — igual à técnica que o próprio skin padrão do bitmovin-player-ui usa
+     em .bmpui-ui-icon. */
+  --ftscp-icon-chevron-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='%23fff'%3E%3Cpath d='m26.4 35.45-9.85-9.9q-.35-.3-.525-.7-.175-.4-.175-.9 0-.45.175-.875t.525-.725l9.9-9.95q.65-.6 1.6-.6.95 0 1.65.6.65.65.625 1.65-.025 1-.675 1.65l-8.25 8.25 8.3 8.3q.65.65.65 1.6 0 .95-.65 1.6-.7.65-1.675.65-.975 0-1.625-.65Z'/%3E%3C/svg%3E");
+  --ftscp-icon-replay-30: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='%23fff'%3E%3Cpath d='M15.35 32.4q-.55 0-.9-.35t-.35-.9q0-.5.35-.85t.9-.35h4.8V27.2H17.2q-.5 0-.85-.35T16 26q0-.55.35-.925t.9-.375h2.9v-2.75h-4.9q-.45 0-.8-.35-.35-.35-.35-.9 0-.45.35-.825.35-.375.85-.375h5.05q1 0 1.625.625T22.6 21.7v8.5q0 .95-.65 1.575t-1.6.625Zm12.35 0q-.95 0-1.575-.625T25.5 30.2v-8.5q0-.95.625-1.575T27.7 19.5h4.05q.95 0 1.575.625t.625 1.575v8.5q0 .95-.625 1.575t-1.575.625Zm.2-2.45h3.65v-8H27.9v8ZM24 43.75q-7.05 0-12.125-4.7T6.3 27.4q-.05-.55.35-1 .4-.45 1.05-.45.55 0 .95.425.4.425.5 1.025.55 5.7 4.775 9.575Q18.15 40.85 24 40.85q6.2 0 10.55-4.3Q38.9 32.25 38.9 26q0-6.25-4.225-10.575Q30.45 11.1 24.25 11.1h-1.1l2.6 2.65q.45.4.45.975t-.45.975q-.45.45-1 .45t-1-.45l-5.15-5.15q-.25-.25-.35-.5-.1-.25-.1-.5 0-.3.1-.525.1-.225.35-.475l5.2-5.25q.35-.35.95-.35t1 .35q.4.45.4 1.025t-.4.975l-2.9 2.9H24q3.7 0 6.95 1.4t5.65 3.8q2.4 2.4 3.8 5.65 1.4 3.25 1.4 6.9 0 3.7-1.4 6.95t-3.8 5.65q-2.4 2.4-5.65 3.8-3.25 1.4-6.95 1.4Z'/%3E%3C/svg%3E");
+  --ftscp-icon-forward-30: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='%23fff'%3E%3Cpath d='M15.35 32.4q-.55 0-.9-.35t-.35-.85q0-.5.35-.875t.9-.375h4.8V27.2H17.2q-.5 0-.85-.35t-.35-.9q0-.55.35-.875.35-.325.9-.325h2.9V21.9H15.3q-.5 0-.85-.35t-.35-.85q0-.55.35-.875.35-.325.85-.325h5.05q1 0 1.625.65t.625 1.55v8.5q0 .95-.65 1.575t-1.6.625Zm12.35 0q-.95 0-1.575-.625T25.5 30.25V21.7q0-.9.625-1.55t1.575-.65h4.05q.95 0 1.575.65t.625 1.55v8.55q0 .9-.625 1.525-.625.625-1.575.625Zm.2-2.45h3.65V21.9H27.9v8.05ZM24 43.75q-3.7 0-6.925-1.4-3.225-1.4-5.65-3.8-2.425-2.4-3.8-5.65-1.375-3.25-1.375-6.95 0-3.65 1.375-6.9Q9 15.8 11.425 13.4q2.425-2.4 5.65-3.8Q20.3 8.2 24 8.2h1.1l-2.95-2.95q-.4-.35-.375-.95.025-.6.425-1 .4-.4.975-.4t.975.45l5.15 5.2q.25.25.375.5t.125.5q0 .3-.125.525-.125.225-.375.475l-5.2 5.2q-.4.4-.95.425-.55.025-.95-.425-.45-.4-.45-.975t.45-1.025l2.7-2.65H24q-6.2 0-10.55 4.325Q9.1 19.75 9.1 25.95q0 6.25 4.35 10.575Q17.8 40.85 24 40.85q5.85 0 10.1-3.875t4.8-9.575q.05-.6.45-1.025.4-.425 1-.425t1.025.45q.425.45.375 1-.55 6.95-5.625 11.65T24 43.75Z'/%3E%3C/svg%3E");
+  --ftscp-icon-skip-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='%23fff'%3E%3Cpath d='M29.458 30q-.625 0-1.02-.396-.396-.396-.396-.979v-17.25q0-.583.416-.979.417-.396 1-.396.584 0 .98.396.395.396.395.979v17.25q0 .583-.395.979-.396.396-.98.396Zm-18.125-1.5q-.708.5-1.437.104-.729-.396-.729-1.229v-14.75q0-.833.729-1.229.729-.396 1.437.104l10.75 7.333q.625.417.625 1.167t-.625 1.167Z'/%3E%3C/svg%3E");
+  --ftscp-icon-subtitle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='%23fff'%3E%3Cpath d='M 7,7.4003906 C 6.0333343,7.4003906 5.1825513,7.7666674 4.4492188,8.5 3.7158862,9.2333326 3.3496094,10.084115 3.3496094,11.050781 v 21.898438 c 0,0.966666 0.3662768,1.817449 1.0996094,2.550781 C 5.1825513,36.233332 6.0333343,36.599609 7,36.599609 h 20.375 l 5.730997,5.400154 c 0.558606,0.341969 0.972237,0.595794 1.493616,0.599862 0.5,0 0.934115,-0.182161 1.300782,-0.548828 C 36.267057,41.684115 36.449219,41.25 36.449219,40.75 c 0,-0.01219 -0.0037,-0.02306 -0.0039,-0.03516 h 0.002 V 36.599609 H 41 c 0.999999,0 1.857552,-0.366277 2.574219,-1.099609 0.716666,-0.733332 1.076172,-1.584115 1.076172,-2.550781 V 11.050781 C 44.650391,10.084115 44.290885,9.2333326 43.574219,8.5 42.857552,7.7666674 41.999999,7.4003906 41,7.4003906 Z m 6.400391,13.4003904 c 0.499999,0 0.925391,0.182162 1.27539,0.548828 0.35,0.366667 0.523438,0.800782 0.523438,1.300782 0,0.499999 -0.173438,0.925391 -0.523438,1.27539 -0.349999,0.35 -0.775391,0.523438 -1.27539,0.523438 -0.5,0 -0.934115,-0.173438 -1.300782,-0.523438 -0.366666,-0.349999 -0.548828,-0.775391 -0.548828,-1.27539 0,-0.5 0.173438,-0.934115 0.523438,-1.300782 0.349999,-0.366666 0.792839,-0.548828 1.326172,-0.548828 z m 6.15039,0 h 15.09961 c 0.499999,0 0.925391,0.182162 1.27539,0.548828 0.35,0.366667 0.523438,0.800782 0.523438,1.300782 0,0.499999 -0.173438,0.925391 -0.523438,1.27539 -0.349999,0.35 -0.775391,0.523438 -1.27539,0.523438 h -15.09961 c -0.533332,0 -0.976172,-0.173438 -1.326172,-0.523438 -0.349999,-0.349999 -0.52539,-0.775391 -0.52539,-1.27539 0,-0.5 0.175391,-0.934115 0.52539,-1.300782 0.35,-0.366666 0.79284,-0.548828 1.326172,-0.548828 z m -6.15039,6.148438 H 28.5 c 0.499999,0 0.925391,0.184114 1.275391,0.550781 0.349999,0.366667 0.52539,0.800782 0.52539,1.300781 0,0.5 -0.175391,0.923438 -0.52539,1.273438 C 29.425391,30.424218 29,30.599609 28.5,30.599609 H 13.400391 c -0.533333,0 -0.976173,-0.175391 -1.326172,-0.52539 -0.35,-0.35 -0.523438,-0.773438 -0.523438,-1.273438 0,-0.499999 0.173438,-0.934114 0.523438,-1.300781 0.349999,-0.366667 0.792839,-0.550781 1.326172,-0.550781 z m 21.173828,0.002 c 0.499999,0 0.925391,0.182161 1.27539,0.548828 0.35,0.366667 0.525391,0.800782 0.525391,1.300781 0,0.5 -0.175391,0.925391 -0.525391,1.275391 -0.349999,0.35 -0.775391,0.523437 -1.27539,0.523437 -0.5,0 -0.934115,-0.173437 -1.300781,-0.523437 -0.366667,-0.35 -0.548829,-0.775391 -0.548829,-1.275391 0,-0.499999 0.175391,-0.934114 0.525391,-1.300781 0.35,-0.366667 0.790886,-0.548828 1.324219,-0.548828 z'/%3E%3C/svg%3E");
+  --ftscp-icon-level-hd: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='%23fff'%3E%3Cpath d='M11.125 25.083q.458 0 .771-.312.312-.313.312-.813V21.5h3.917v2.458q0 .5.313.813.312.312.77.312.5 0 .813-.312.312-.313.312-.813v-7.916q0-.5-.312-.813-.313-.312-.813-.312-.458 0-.77.312-.313.313-.313.813v3.25h-3.917v-3.25q0-.5-.312-.813-.313-.312-.771-.312-.5 0-.813.312-.312.313-.312.813v7.916q0 .5.312.813.313.312.813.312Zm11.25 0h5.667q.791 0 1.375-.583.583-.583.583-1.375v-6.25q0-.792-.583-1.375-.584-.583-1.375-.583h-5.667q-.292 0-.5.208-.208.208-.208.5v8.75q0 .292.208.5.208.208.5.208Zm1.5-2.208v-5.75h3.917v5.75ZM6.125 33.333q-1.125 0-1.958-.833-.834-.833-.834-1.958V9.458q0-1.125.834-1.958.833-.833 1.958-.833h27.75q1.167 0 1.979.833.813.833.813 1.958v21.084q0 1.125-.813 1.958-.812.833-1.979.833Z'/%3E%3C/svg%3E");
+  --ftscp-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.55 17.9q-.25 0-.488-.088-.237-.087-.437-.287l-4.3-4.3q-.375-.375-.362-.938.012-.562.387-.937t.938-.375q.562 0 .937.375l3.325 3.325 8.225-8.225q.375-.375.938-.388.562-.012.937.388.375.375.375.95t-.375.95l-9.175 9.175q-.2.2-.437.287-.238.088-.488.088Z'/%3E%3C/svg%3E");
+}
+
+/* -- Chrome superior: voltar + título/episódio -- */
+.bmpui-ftscp-tv-ui .bmpui-ui-titlebar {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+}
+.bmpui-ftscp-tv-ui .bmpui-ui-titlebar > .bmpui-container-wrapper {
+  margin: var(--ftscp-space-lg) var(--ftscp-space-lg) 0;
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-top-left > .bmpui-container-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ftscp-space-sm);
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-back-button {
+  background: none;
+  border: none;
+  font-size: 3.6vh;
+  line-height: 1;
+  color: #fff;
+  padding: 0 0.4vh;
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-back-button .bmpui-ui-icon {
+  background-image: var(--ftscp-icon-chevron-left);
+  background-size: 2vh;
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-title-stack > .bmpui-container-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-title {
+  font-size: 2.8vh;
+  font-weight: 700;
   color: #fff;
 }
-body {
-  background: rgba(44, 131, 185, 1);
-  background: linear-gradient(to right, rgba(44, 131, 185, 1) 0%, rgba(30, 171, 227, 1) 100%);
-  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#2c83b9', endColorstr='#1eabe3', GradientType=1);
+.bmpui-ftscp-tv-ui .bmpui-ftscp-description {
+  font-size: 1.8vh;
+  color: rgba(255, 255, 255, 0.75);
 }
-#banner {
-  border-bottom: 1px solid #fff;
-  background-color: #1eabe3;
-  width: 100%;
+
+/* -- Chrome inferior: gradiente escuro + área segura de TV -- */
+.bmpui-ftscp-tv-ui .bmpui-ui-controlbar {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
 }
-#banner h1 {
-  margin: 0;
-  padding: 30px;
+.bmpui-ftscp-tv-ui .bmpui-ui-controlbar > .bmpui-container-wrapper {
+  margin: 0 var(--ftscp-space-lg) var(--ftscp-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ftscp-space-xs);
 }
-#banner .logo {
-  padding: 10px;
-  width: 25%;
-  min-width: 350px;
-  float: left;
-  margin: auto;
+
+/* -- Linha da barra de progresso + tempo -- */
+.bmpui-ftscp-tv-ui .bmpui-ftscp-seek-row > .bmpui-container-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ftscp-space-sm);
 }
-#banner .title {
-  width: 75%;
+.bmpui-ftscp-tv-ui .bmpui-ui-seekbar {
+  flex: 1 1 auto;
+}
+.bmpui-ftscp-tv-ui .bmpui-ui-playbacktimelabel {
+  font-size: 1.8vh;
+  color: rgba(255, 255, 255, 0.85);
+  flex: 0 0 auto;
+}
+
+/* -- Linha de botões: esquerda (play/skip/volume) e direita (próximo/cc/hd/fullscreen) -- */
+.bmpui-ftscp-tv-ui .bmpui-ftscp-buttons-row > .bmpui-container-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-buttons-left > .bmpui-container-wrapper,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-buttons-right > .bmpui-container-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ftscp-space-sm);
+}
+
+/* -- Badge "AO VIVO", igual ao LiveButton.svelte (pill translúcido + ponto vermelho) -- */
+.bmpui-ftscp-tv-ui .bmpui-ftscp-live-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.6vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: #fff;
+  font-size: 1.4vh;
+  font-weight: 700;
+  padding: 0.7vh 1.2vh;
+  border-radius: var(--ftscp-radius);
+  flex: 0 0 auto;
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-live-badge .bmpui-ui-icon {
+  background-image: none;
+  width: auto;
+  min-width: 0;
+  height: auto;
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-live-badge .bmpui-ui-icon::after {
+  content: 'AO VIVO';
   white-space: nowrap;
 }
-h1.bitmovin-headline,
-h2.bitmovin-headline,
-h3.bitmovin-headline,
-p {
-  font-weight: 300;
-  text-align: center;
-  margin: 40px;
+.bmpui-ftscp-tv-ui .bmpui-ftscp-live-badge::before {
+  content: '';
+  display: inline-block;
+  width: 1vh;
+  height: 1vh;
+  border-radius: 50%;
+  background-color: #e5484d;
 }
-.bitmovin-description {
-  padding: 45px 0;
-  font-size: large;
-}
-#player {
-  box-shadow: 0px 0px 56px 0px rgba(0, 0, 0, 0.75);
-}
-a {
-  color: #97d9ef;
-  font-weight: 400;
-  text-decoration: none;
-}
-a:hover {
+
+/* -- Botões circulares/quadrados de controle -- */
+.bmpui-ftscp-tv-ui .bmpui-ui-playbacktogglebutton,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-skip-button,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-cc-button,
+.bmpui-ftscp-tv-ui .bmpui-ui-fullscreentogglebutton,
+.bmpui-ftscp-tv-ui .bmpui-ui-volumetogglebutton,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-next-button {
+  background-color: transparent;
+  border: none;
   color: #fff;
+  width: 4.4vh;
+  height: 4.4vh;
+  border-radius: var(--ftscp-radius);
+  flex: 0 0 auto;
 }
-#webserver-warning {
-  text-align: center;
-  margin: 50px;
-  padding: 20px;
-  background-color: rgba(255, 0, 0, 0.5);
+.bmpui-ftscp-tv-ui .bmpui-ftscp-skip-button {
+  font-size: 1.4vh;
+}
+/* Button/ToggleButton só renderizam um <div class="bmpui-ui-icon"> vazio;
+   o `text` do config vira apenas aria-label — os ícones visíveis são os
+   mesmos svgs de packages/player-ui/svg/files, aplicados como
+   background-image. */
+.bmpui-ftscp-tv-ui .bmpui-ftscp-rewind-button .bmpui-ui-icon {
+  background-image: var(--ftscp-icon-replay-30);
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-forward-button .bmpui-ui-icon {
+  background-image: var(--ftscp-icon-forward-30);
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-next-button .bmpui-ui-icon {
+  background-image: var(--ftscp-icon-skip-next);
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-cc-button .bmpui-ui-icon {
+  background-color: #fff;
+  background-image: none;
+  -webkit-mask: var(--ftscp-icon-subtitle) no-repeat center / contain;
+  mask: var(--ftscp-icon-subtitle) no-repeat center / contain;
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-cc-button {
+  width: 4.4vh;
+  padding: 0;
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-cc-button.bmpui-on .bmpui-ui-icon {
+  background-color: var(--ftscp-focus-color);
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-next-button {
+  opacity: 0.5;
+}
+.bmpui-ftscp-tv-ui .bmpui-ui-volumeslider {
+  width: 10vh;
+  flex: 0 0 auto;
+}
+.bmpui-ftscp-tv-ui .bmpui-ui-volumeslider .bmpui-seekbar-playbackposition {
+  background-color: var(--ftscp-focus-color);
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-quality-badge {
+  display: inline-block;
+  width: 3.4vh;
+  height: 3.4vh;
+  background-image: var(--ftscp-icon-level-hd);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 2.4vh;
+  flex: 0 0 auto;
+}
+
+/* -- Foco: realce amarelo/laranja igual ao Button.svelte do smarttv-player -- */
+.bmpui-ftscp-tv-ui .bmpui-ui-playbacktogglebutton:focus,
+.bmpui-ftscp-tv-ui .bmpui-ui-playbacktogglebutton.bmpui-focused,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-skip-button:focus,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-skip-button.bmpui-focused,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-back-button:focus,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-back-button.bmpui-focused,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-cc-button:focus,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-cc-button.bmpui-focused,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-next-button:focus,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-next-button.bmpui-focused,
+.bmpui-ftscp-tv-ui .bmpui-ui-fullscreentogglebutton:focus,
+.bmpui-ftscp-tv-ui .bmpui-ui-fullscreentogglebutton.bmpui-focused,
+.bmpui-ftscp-tv-ui .bmpui-ui-volumetogglebutton:focus,
+.bmpui-ftscp-tv-ui .bmpui-ui-volumetogglebutton.bmpui-focused,
+.bmpui-ftscp-tv-ui .bmpui-ui-listbox .bmpui-ui-listbox-button:focus,
+.bmpui-ftscp-tv-ui .bmpui-ui-listbox .bmpui-ui-listbox-button.bmpui-focused {
+  box-shadow: 0 0 0 0.3vh var(--ftscp-focus-color);
+  background-color: rgba(247, 161, 29, 0.18);
+}
+.bmpui-ftscp-tv-ui .bmpui-ui-seekbar.bmpui-focused .bmpui-seekbar-playbackposition-marker {
+  background-color: var(--ftscp-focus-color);
+  box-shadow: 0 0 0 0.6vh rgba(247, 161, 29, 0.35);
+}
+
+/* -- Barra de progresso: cores da marca -- */
+.bmpui-ftscp-tv-ui .bmpui-seekbar-playbackposition {
+  background-color: var(--ftscp-focus-color);
+}
+.bmpui-ftscp-tv-ui .bmpui-seekbar-bufferlevel {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+.bmpui-ftscp-tv-ui .bmpui-seekbar-playbackposition-marker {
+  background-color: #fff;
+  border-color: #fff;
+  width: 1.6vh;
+  height: 1.6vh;
+}
+
+/* -- Painel flutuante de Idiomas/Legendas, em duas colunas. Ancorado acima
+      da linha de controles, alinhado à direita perto do botão CC — igual ao
+      PopOver.svelte real (placement="top-end"), em vez de flutuar solto no
+      topo da tela. -- */
+.bmpui-ftscp-tv-ui .bmpui-ftscp-options-panel {
+  position: absolute;
+  bottom: 15vh;
+  right: var(--ftscp-space-lg);
+  width: 38vh;
+  padding: var(--ftscp-space-md);
+  border-radius: 1vh;
+  background-color: #2e2e33;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-options-panel.bmpui-hidden {
   display: none;
 }
-@media (max-width: 1000px) {
-  .logo {
-    width: 100%;
-  }
-
-  .title {
-    display: none;
-  }
+.bmpui-ftscp-tv-ui .bmpui-ftscp-options-panel > .bmpui-container-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: var(--ftscp-space-md);
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-options-col > .bmpui-container-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6vh;
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-options-col-title {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.5vh;
+  margin-bottom: 0.4vh;
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-subtitle-off .bmpui-ui-label-text {
+  color: #fff;
+  font-size: 1.7vh;
+  font-weight: 700;
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-subtitle-off .bmpui-ui-label-text::before {
+  content: '✓ ';
+  color: var(--ftscp-focus-color);
+}
+.bmpui-ftscp-tv-ui .bmpui-ftscp-options-col-title,
+.bmpui-ftscp-tv-ui .bmpui-ftscp-subtitle-off .bmpui-ui-label-text {
+  color: #fff;
+  font-size: 1.7vh;
+  font-weight: 700;
 }

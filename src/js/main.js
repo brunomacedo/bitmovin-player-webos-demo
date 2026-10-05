@@ -82,7 +82,15 @@ function setupPlayer() {
 
   var container = document.getElementById('player');
   player = new bitmovin.player.core.Player(container, conf);
-  bitmovin.playerui.UIFactory.buildTvUI(player);
+  const { playerui } = bitmovin
+
+  playerui.UIFactory.buildTvUI(player);
+
+  const backButton = new playerui.Button({
+    cssClasses: ['ftscp-back-button'],
+    ariaLabel: 'Voltar'
+  })
+  backButton.onClick.subscribe(() => console.log('voltar'))
 }
 
 function loadSource(source) {
