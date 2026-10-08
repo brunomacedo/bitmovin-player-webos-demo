@@ -4,7 +4,7 @@
   "description": "This repository contains a sample app that used the Bitmovin HTML5 Player (version 8) on LG webOS",
   "main": "js/main.js",
   "devDependencies": {
-    "@webos-tools/cli": "^3.1.1",
+    "@webos-tools/cli": "^3.2.5",
     "eslint": "^6.8.0",
     "eslint-plugin-html": "^6.2.0",
     "prettier": "^3.3.3",
@@ -12,10 +12,10 @@
   },
   "scripts": {
     "build": "bin/package",
-    "push": "npx ares-install --device $DEVICE build/com.bitmovin.demo.webapp_0.0.1_all.ipk",
-    "start": "npx ares-launch --device $DEVICE --app com.bitmovin.demo.webapp",
-    "debug": "npx ares-inspect --device $DEVICE --app com.bitmovin.demo.webapp",
-    "stop": "npx ares-launch --device $DEVICE --close com.bitmovin.demo.webapp",
+    "push": "npx ares-install build/com.bitmovin.demo.webapp_0.0.1_all.ipk",
+    "start": "npm run build && npm run push && npx ares-launch --app com.bitmovin.demo.webapp",
+    "debug": "npx ares-inspect --app com.bitmovin.demo.webapp",
+    "stop": "npx ares-launch --close com.bitmovin.demo.webapp",
     "connect": "bin/connect",
     "clear": "rm -rf ./build/*",
     "format": "npx prettier --write src/",

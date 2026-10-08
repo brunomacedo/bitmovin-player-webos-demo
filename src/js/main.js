@@ -1,50 +1,19 @@
 var APP_ID = 'com.bitmovin.demo.webapp';
-var PLAYER_KEY = '<YOUR_PLAYER_KEY>';
-var ANALYTICS_KEY = '<YOUR_ANALYTICS_KEY>';
+var PLAYER_KEY = 'YOUR_PLAYER_KEY';
 
 var player;
 var source = {
-  // Clear, unprotected stream
-  // dash: 'https://cdn.bitmovin.com/content/assets/art-of-motion-dash-hls-progressive/mpds/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.mpd',
-
-  // Widevine Stream
-  /* dash: 'https://cdn.bitmovin.com/content/assets/art-of-motion_drm/mpds/11331.mpd',
-  drm: {
-    widevine: {
-      LA_URL: 'https://widevine-proxy.appspot.com/proxy',
-    },
-  }, */
-  hls: 'http://localhost:8899/live/6146.m3u8',
-  title: 'Art of Motion',
+  hls: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+  title: 'HLS Sample',
   analytics: {
-    videoId: "AOM",
-    title: "Art Of Motion Analytics Test",
+    videoId: 'HLS_SAMPLE',
+    title: 'HLS Sample',
   }
 };
 
 window.onload = function () {
-  setupControllerEvents();
   setupPlayer();
-
-  var keySystem = webOSDev && webOSDev.DRM.Type.WIDEVINE;
-  var webosDrmAgent = getDrmAgent(keySystem);
-  var isRealWebOS = typeof PalmServiceBridge !== 'undefined';
-
-  // In the app is started shortly after webOS is rebooted the DRM system and CMD
-  // might not be fully ready to use for DRM playback. Therefore we should await
-  // drmAgents onsuccess callback before we try to load DRM source.
-  if (isRealWebOS && webosDrmAgent) {
-    isDrmLoaded(webosDrmAgent)
-      .then(function () {
-        return loadSource(source);
-      })
-      .catch(function (e) {
-        console.log('Error while loading drm Agent', e);
-      });
-    return;
-  }
-
-  // In case we don't have drmAgent available, just load the source normal way.
+  setupControllerEvents();
   loadSource(source);
 };
 
@@ -63,11 +32,16 @@ function setupPlayer() {
   bitmovin.player.core.Player.addModule(window.bitmovin.player.hls.default);
   bitmovin.player.core.Player.addModule(window.bitmovin.player.style.default);
   bitmovin.player.core.Player.addModule(window.bitmovin.player.smooth.default);
+  bitmovin.player.core.Player.addModule(window.bitmovin.player.subtitles.default);
+  bitmovin.player.core.Player.addModule(window.bitmovin.player['subtitles-vtt'].default);
+  bitmovin.player.core.Player.addModule(window.bitmovin.player['subtitles-ttml'].default);
+  bitmovin.player.core.Player.addModule(window.bitmovin.player['subtitles-cea608'].default);
+  bitmovin.player.core.Player.addModule(window.bitmovin.player['subtitles-native'].default);
   bitmovin.player.core.Player.addModule(window.bitmovin.player.webos.default);
   // Analytics
   bitmovin.player.core.Player.addModule(window.bitmovin.analytics.PlayerModule);
 
-  const conf = new bitmovin.player.core.util.PlayerConfigBuilder(PLAYER_KEY)
+  var conf = new bitmovin.player.core.util.PlayerConfigBuilder(PLAYER_KEY)
     .optimizeForPlatform({ appId: APP_ID })
     .build();
 
@@ -82,15 +56,7 @@ function setupPlayer() {
 
   var container = document.getElementById('player');
   player = new bitmovin.player.core.Player(container, conf);
-  const { playerui } = bitmovin
-
-  playerui.UIFactory.buildTvUI(player);
-
-  const backButton = new playerui.Button({
-    cssClasses: ['ftscp-back-button'],
-    ariaLabel: 'Voltar'
-  })
-  backButton.onClick.subscribe(() => console.log('voltar'))
+  bitmovin.playerui.UIFactory.buildTvUI(player);
 }
 
 function loadSource(source) {
@@ -116,17 +82,11 @@ function loadSource(source) {
 
 function setupControllerEvents() {
   document.addEventListener('keydown', function (inEvent) {
-    var keycode;
-
-    if (window.event) {
-      keycode = inEvent.keyCode;
-    } else if (inEvent.which) {
-      keycode = inEvent.which;
+    if (!player || inEvent.defaultPrevented) {
+      return;
     }
+    var keycode = inEvent.keyCode || inEvent.which;
     switch (keycode) {
-      case 13:
-        togglePlayPause();
-        break;
       case 415:
         // Play Button Pressed
         player.play();
@@ -137,81 +97,26 @@ function setupControllerEvents() {
         break;
       case 412:
         // Jump Back 30 Seconds
-        player.seek(player.getCurrentTime() - 30);
+        seekBy(-30);
         break;
       case 417:
         // Jump Forward 30 Seconds
-        player.seek(player.getCurrentTime() + 30);
+        seekBy(30);
         break;
       case 413:
         // Unload Player
         player.unload();
         break;
       default:
-        console.log('Key Pressed: ' + keycode);
+        return;
     }
+    inEvent.preventDefault();
   });
 }
 
-function togglePlayPause() {
-  if (player.isPaused()) {
-    player.play();
-  } else {
-    player.pause();
+function seekBy(offset) {
+  var duration = player.getDuration();
+  if (isFinite(duration) && duration > 0) {
+    player.seek(Math.max(0, Math.min(duration, player.getCurrentTime() + offset)));
   }
-}
-
-function getDrmAgent(keySystem) {
-  return webOSDev && keySystem && webOSDev.drmAgent(keySystem);
-}
-
-function loadDrm(drmAgent) {
-  return new Promise(function (resolve, reject) {
-    try {
-      drmAgent.load({
-        onSuccess: function (res) {
-          resolve(res);
-        },
-        onFailure: function (e) {
-          reject(e);
-        },
-      });
-    } catch (e) {
-      reject('Error while loading DRM manager', e);
-    }
-  });
-}
-
-function isDrmLoaded(drmAgent) {
-  return new Promise(function (resolve, reject) {
-    if (!drmAgent) {
-      return reject('No drmAgent');
-    }
-
-    function loadDrmOnFailure() {
-      loadDrm(drmAgent)
-        .then(function (result) {
-          resolve(result);
-        })
-        .catch(function (err) {
-          reject(err);
-        });
-    }
-
-    drmAgent.isLoaded({
-      onSuccess: function (response) {
-        if (response.loadStatus === true) {
-          resolve(response);
-        } else {
-          loadDrmOnFailure();
-        }
-      },
-      onFailure: function (err) {
-        // isLoaded check fails sometimes as the key system requested is not same as loaded
-        // load the desired key system in that case
-        console.error('Error while checking if DRM is loaded', err);
-        loadDrmOnFailure();
-      },
-    });
-  });
 }
